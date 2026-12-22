@@ -1,22 +1,46 @@
+import java.util.Random;
 import java.util.Scanner;
 
-// stores the money
-class BankAccount {
-    private double balance;
+public class NumberGame {
+    static Scanner sc = new Scanner(System.in);
 
-    BankAccount(double openingBalance) { balance = openingBalance; }
-
-    double getBalance() { return balance; }
-
-    boolean deposit(double amount) {
-        if (!(amount > 0 && amount <= 100000)) return false;
-        balance += amount;
-        return true;
+    // keeps asking until the user types a whole number in range
+    static int readNumber(int min, int max) {
+        while (true) {
+            String text = sc.nextLine().trim();
+            try {
+                int n = Integer.parseInt(text);
+                if (n >= min && n <= max) return n;
+            } catch (NumberFormatException e) { }
+            System.out.print("Enter a number from " + min + " to " + max + ": ");
+        }
     }
 
-    boolean withdraw(double amount) {
-        if (!(amount > 0 && amount <= balance)) return false;
-        balance -= amount;
-        return true;
+    public static void main(String[] args) {
+        Random random = new Random();
+        int rounds = 0, wins = 0, score = 0;
+        String again;
+        do {
+            rounds++;
+            int secret = random.nextInt(100) + 1;
+            System.out.println("\nRound " + rounds + ": guess 1 to 100. You have 7 attempts.");
+            boolean won = false;
+            for (int attempt = 1; attempt <= 7 && !won; attempt++) {
+                System.out.print("Attempt " + attempt + ": ");
+                int guess = readNumber(1, 100);
+                if (guess == secret) {
+                    won = true;
+                    wins++;
+                    score += 8 - attempt;
+                    System.out.println("Correct!");
+                } else {
+                    System.out.println(guess > secret ? "Too high" : "Too low");
+                }
+            }
+            if (!won) System.out.println("Out of attempts. The number was " + secret);
+            System.out.println("Rounds won: " + wins + "/" + rounds + ", Score: " + score);
+            System.out.print("Play again? (y/n): ");
+            again = sc.nextLine().trim();
+        } while (again.equalsIgnoreCase("y"));
     }
 }
