@@ -1,0 +1,73 @@
+import java.util.Scanner;
+
+// stores the money
+class BankAccount {
+    private double balance;
+
+    BankAccount(double openingBalance) { balance = openingBalance; }
+
+    double getBalance() { return balance; }
+
+    boolean deposit(double amount) {
+        if (!(amount > 0 && amount <= 100000)) return false;
+        balance += amount;
+        return true;
+    }
+
+    boolean withdraw(double amount) {
+        if (!(amount > 0 && amount <= balance)) return false;
+        balance -= amount;
+        return true;
+    }
+}
+
+// the machine that uses the account
+class ATM {
+    private BankAccount account;
+
+    ATM(BankAccount account) { this.account = account; }
+
+    void checkBalance() {
+        System.out.printf("Balance: Rs %.2f%n", account.getBalance());
+    }
+
+    void deposit(double amount) {
+        if (account.deposit(amount)) System.out.println("Deposit successful");
+        else System.out.println("Failed: enter an amount from 1 to 100000");
+        checkBalance();
+    }
+
+    void withdraw(double amount) {
+        if (account.withdraw(amount)) System.out.println("Please collect your cash");
+        else System.out.println("Failed: invalid amount or not enough balance");
+        checkBalance();
+    }
+}
+
+public class ATMInterface {
+    static Scanner sc = new Scanner(System.in);
+
+    static double readAmount() {
+        System.out.print("Amount: ");
+        try {
+            return Double.parseDouble(sc.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    public static void main(String[] args) {
+        ATM atm = new ATM(new BankAccount(5000));
+        while (true) {
+            System.out.println("\n1. Check balance\n2. Deposit\n3. Withdraw\n4. Exit");
+            System.out.print("Choose: ");
+            String choice = sc.nextLine().trim();
+            if (choice.equals("1")) atm.checkBalance();
+            else if (choice.equals("2")) atm.deposit(readAmount());
+            else if (choice.equals("3")) atm.withdraw(readAmount());
+            else if (choice.equals("4")) break;
+            else System.out.println("Invalid choice");
+        }
+        System.out.println("Thank you!");
+    }
+}
