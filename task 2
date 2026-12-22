@@ -1,0 +1,39 @@
+import java.util.Scanner;
+
+public class GradeCalculator {
+    static Scanner sc = new Scanner(System.in);
+
+    static int readNumber(int min, int max) {
+        while (true) {
+            String text = sc.nextLine().trim();
+            try {
+                int n = Integer.parseInt(text);
+                if (n >= min && n <= max) return n;
+            } catch (NumberFormatException e) { }
+            System.out.print("Enter a number from " + min + " to " + max + ": ");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.print("Number of subjects: ");
+        int subjects = readNumber(1, 20);
+        int total = 0;
+        for (int i = 1; i <= subjects; i++) {
+            System.out.print("Marks in subject " + i + " (out of 100): ");
+            total += readNumber(0, 100);
+        }
+        double average = (double) total / subjects;
+
+        String grade;
+        if (average >= 90) grade = "A+";
+        else if (average >= 80) grade = "A";
+        else if (average >= 70) grade = "B";
+        else if (average >= 60) grade = "C";
+        else if (average >= 40) grade = "D";
+        else grade = "F";
+
+        System.out.println("\nTotal marks: " + total + "/" + (subjects * 100));
+        System.out.printf("Average percentage: %.2f%%%n", average);
+        System.out.println("Grade: " + grade);
+    }
+}
