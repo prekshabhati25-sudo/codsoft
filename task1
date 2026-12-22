@@ -1,0 +1,22 @@
+import java.util.Scanner;
+
+// stores the money
+class BankAccount {
+    private double balance;
+
+    BankAccount(double openingBalance) { balance = openingBalance; }
+
+    double getBalance() { return balance; }
+
+    boolean deposit(double amount) {
+        if (!(amount > 0 && amount <= 100000)) return false;
+        balance += amount;
+        return true;
+    }
+
+    boolean withdraw(double amount) {
+        if (!(amount > 0 && amount <= balance)) return false;
+        balance -= amount;
+        return true;
+    }
+}
